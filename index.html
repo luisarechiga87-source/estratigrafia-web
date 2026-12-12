@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0917">
+  <meta name="description" content="Salta entre 12 canales de YouTube con Estratigrafia Animations. Biografías, misterio, historias de México, ciencia y mucho más.">
+  <title>Estratigrafia Animations</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='4' width='38' height='32' rx='10' fill='%23936bff'/%3E%3Cpath fill='white' d='M15 10L30 20L15 30Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #090815;
+      --ink: #faf9ff;
+      --muted: #cbc8da;
+      --lavender: #b498ff;
+      --lemon: #ffdf35;
+      --edge: min(6.25vw, 108px);
+      --l: max(var(--edge), env(safe-area-inset-left));
+      --r: max(var(--edge), env(safe-area-inset-right));
+      --row: 1580px;
+      --channel: #8655ff;
+    }
+    * { box-sizing: border-box }
+    html { scroll-behavior: smooth; scrollbar-color: #615180 var(--page) }
+    body, h1, h2, h3, p, ol { margin: 0 }
+    body { background: var(--page); color: var(--ink); font: 400 1rem/1.45 'Outfit', 'Trebuchet MS', Arial, sans-serif; -webkit-font-smoothing: antialiased }
+    ::selection { background: #b598ff; color: #100823 }
+    ol { padding: 0; list-style: none }
+    a, button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+    button { border: 0; padding: 0; font: inherit; background: none; cursor: pointer }
+    a:focus-visible, button:focus-visible { outline: 3px solid white; outline-offset: 5px }
+    img, svg { display: block }
+    svg { width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
+    .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; overflow: hidden }
+    .wrap { margin-inline: auto; width: 100%; max-width: var(--row); padding-left: var(--l); padding-right: var(--r) }
+    .hero { isolation: isolate; position: relative; overflow: hidden; overflow: clip; background: #0b0918 }
+    .hero-inner {
+      position: relative; display: grid; grid-template-rows: auto 1fr auto;
+      min-height: min(100vh, 1120px); min-height: min(100svh, 1120px);
+      padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom)
+    }
+    .sky, .dust, .cloud { position: absolute; inset: 0; pointer-events: none; z-index: -1 }
+    .sky {
+      background:
+        radial-gradient(ellipse at 76% 39%, #381c70 0%, #24154b 21%, transparent 55%),
+        radial-gradient(ellipse at 2% 72%, #23134570, transparent 40%),
+        linear-gradient(130deg, #0b0918, #0e0b20 70%, #0a0918)
+    }
+    .cloud {
+      background:
+        radial-gradient(ellipse at 72% 50%, #8663ff80, transparent 32%),
+        radial-gradient(ellipse at 90% 62%, #a721e82b, transparent 26%),
+        radial-gradient(ellipse at 58% 28%, #5a42ff29, transparent 33%);
+      background: radial-gradient(ellipse at 72% 50%, color-mix(in srgb, var(--channel) 62%, transparent), transparent 36%),
+        radial-gradient(ellipse at 88% 58%, #b825ff38, transparent 29%), radial-gradient(ellipse at 58% 30%, #5239ff3b, transparent 34%)
+    }
+    .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 72%, var(--page) 100%); z-index: -1; pointer-events: none }
+    .dust { width: 100%; height: 100%; opacity: .9 }
+    .topbar, .nav, .brand, .pill, .round, .actions, .eyebrow, .rail, .section-head, .identity { display: flex; align-items: center }
+    .topbar { position: relative; z-index: 4; justify-content: space-between; padding-top: clamp(24px, 3.8vh, 52px); padding-bottom: 10px }
+    .brand { gap: 11px; font-size: 37px; line-height: 1; letter-spacing: -.042em; font-weight: 800; transform: skew(-7deg) }
+    .brand svg { width: 1.2em; height: 1.05em; transform: skew(7deg); stroke: none }
+    .bt { display: flex; flex-direction: column; line-height: .92 }
+    .bt small { font-size: .43em; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--lavender); margin-top: .28em }
+    .nav { gap: 14px }
+    .pill, .round { justify-content: center; border-radius: 50px; transition: background .2s, border-color .2s, transform .22s, box-shadow .25s }
+    .outline { border: 1px solid #ffffff33; background: #ffffff06 }
+    .round { width: 48px; height: 48px; flex: none }
+    .round svg { width: 22px; height: 22px }
+    .grid-link { gap: 11px; font-weight: 500; font-size: 15px; padding: 0 22px; min-height: 48px }
+    .grid-link svg { width: 18px; height: 18px }
+    .sound[aria-pressed=true] .mute, .sound[aria-pressed=false] .waves { display: none }
+    .sound[aria-pressed=true] { color: var(--lemon); border-color: #ffe34e66 }
+    .feature { position: relative; display: flex; touch-action: pan-y pinch-zoom; align-items: center; min-height: clamp(440px, 39vw, 672px) }
+    .copy { position: relative; z-index: 2; margin-left: 1.4%; width: 49%; padding: 48px 0; pointer-events: none }
+    .eyebrow { gap: 15px; font-size: clamp(14px, 1.14vw, 19px); font-weight: 500; color: #ded9ef }
+    .station { display: inline-flex; align-items: center; gap: 9px; color: var(--lavender); font-size: .88em; font-weight: 700; letter-spacing: .13em; font-variant-numeric: tabular-nums; text-transform: uppercase }
+    .signal { display: inline-flex; gap: 2.5px; height: 16px; align-items: end }
+    .signal i { width: 3.2px; height: calc(4px + var(--i) * 3px); border-radius: 2px; background: currentColor }
+    .dash { width: 30px; height: 1px; background: #8d80a7 }
+    .title {
+      width: fit-content; max-width: 100%; position: relative; margin: .17em 0 .337em -.045em;
+      font-size: min(calc(var(--size, 7.36) * 1vw), calc(var(--size, 7.36) * 15.8px));
+      line-height: 1.01; font-weight: 800; letter-spacing: -.019em; word-spacing: .014em; text-wrap: balance;
+    }
+    .title span { position: relative; display: inline-block }
+    .title span::after {
+      content: ''; position: absolute; right: 1%; bottom: -.206em; width: clamp(2.15em, 82%, 4em); height: .139em;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 280 18' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'%3E%3Cpath fill='%239770ff' d='M1 15C34 5 172 -7 263 5Q278 7 279 11Q278 14 265 12C177 5 79 11 5 18Q-2 18 1 15'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+      transform: rotate(-1deg); transform-origin: left
+    }
+    .summary { font-size: clamp(17px, 1.39vw, 23px); line-height: 1.57; color: var(--muted); max-width: min(36vw, 24.2em); text-wrap: pretty }
+    .actions { pointer-events: auto; width: fit-content; gap: 15px; margin-top: clamp(26px, 3.8vh, 46px) }
+    .watch { background: var(--lemon); box-shadow: 0 7px 34px #ffc9161c; color: #14111b; min-height: 62px; font-weight: 700; font-size: 19px; gap: 12px; padding: 0 27px }
+    .watch .youtube { width: 27px; height: 22px; fill: currentColor; stroke: none }
+    .watch .exit { margin-left: 5px; width: 21px; height: 21px; stroke-width: 2.4 }
+    .shuffle { width: 62px; height: 62px; position: relative }
+    .shuffle svg { width: 25px; height: 25px }
+    .screen-area { position: absolute; width: 72%; height: 115%; left: 39%; top: -7%; display: grid; place-items: center; user-select: none; -webkit-user-select: none }
+    .display, .screen-area canvas, .still { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none }
+    .still { object-fit: contain }
+    .local-picture {
+      position: absolute; top: 0; left: 0; width: 720px; height: 560px; transform-origin: left top;
+      background: center/100% 100% no-repeat; pointer-events: none; will-change: transform
+    }
+    .local-picture img { margin: -12px auto; height: 584px; width: auto; filter: blur(.52px) }
+    .local-picture.sun::after {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-conic-gradient(#ff7c004d 0 10deg, transparent 10deg 21deg);
+      mask-image: radial-gradient(ellipse 54% 129% at center, transparent 38%, black 72%); mix-blend-mode: multiply
+    }
+    .tune { position: absolute; width: 55%; height: 53%; top: 28%; left: 23%; border-radius: 12%; touch-action: pan-y pinch-zoom; cursor: pointer }
+    .rail { position: relative; gap: clamp(18px, 2.1vw, 35px); width: 100%; justify-content: center; padding: 26px 0 clamp(55px, 8vh, 118px) }
+    .arrow { width: clamp(44px, 3.9vw, 62px); height: clamp(44px, 3.9vw, 62px) }
+    .arrow svg { width: 24px; height: 24px; stroke-width: 2.2 }
+    .strip { display: flex; min-width: 0; flex: 1; justify-content: space-between; gap: 5px; align-items: center }
+    .choice { --sz: min(5.13vw, 81px); width: var(--sz); height: var(--sz); border-radius: 50%; position: relative; flex: none; transition: transform .23s }
+    .choice img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; box-shadow: 0 3px 18px #07041677 }
+    .choice::after { content: ''; position: absolute; border-radius: inherit; inset: 0; box-shadow: inset 0 0 0 1.5px #ffffff26; transition: inset .22s, box-shadow .22s }
+    .choice[aria-pressed=true]::after { inset: -7px; box-shadow: 0 0 0 3px var(--lemon), 0 0 22px #ffcc293d }
+    .tooltip { position: absolute; bottom: calc(100% + 17px); left: 50%; padding: 7px 12px; color: #201933; background: #f5f1ff; border-radius: 10px; font-size: 14px; line-height: 1.25; font-weight: 600; white-space: nowrap; z-index: 5; pointer-events: none; transform: translate(-50%, 4px); opacity: 0; visibility: hidden; transition: opacity .17s, transform .2s }
+    .tip:focus-visible .tooltip { visibility: visible; opacity: 1; transform: translate(-50%, 0) }
+    .tip:first-child .tooltip { left: max(50%, 20px) }
+    .under { display: none }
+    .directory { position: relative; padding-top: clamp(45px, 7.5vh, 110px); padding-bottom: calc(75px + env(safe-area-inset-bottom)) }
+    .section-head { justify-content: space-between; padding-bottom: 34px; gap: 12px }
+    h2 { font-size: clamp(32px, 4.1vw, 64px); font-weight: 700; line-height: 1.09; letter-spacing: -.029em }
+    h2 span { vertical-align: top; font-size: .35em; color: var(--lavender); letter-spacing: -.01em; font-weight: 600; margin-left: .28em }
+    .directory ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px 24px }
+    .card { display: block; height: 100%; border-radius: 23px; overflow: hidden; background: #181528; border: 1px solid #ffffff13; transition: transform .26s, border-color .2s, background .2s }
+    .banner { width: 100%; height: auto; background: #241e38 }
+    .identity { padding: 20px; gap: 14px }
+    .avatar { height: 50px; width: 50px; border-radius: 50% }
+    .identity div { min-width: 0; overflow-wrap: anywhere }
+    h3 { font-size: clamp(18px, 1.45vw, 23px); letter-spacing: -.025em; font-weight: 600; line-height: 1.17 }
+    .handle { display: block; font-size: 14px; color: #b6adc8; margin-top: 3px }
+    .identity svg { margin-left: auto; color: #d0c7ee; width: 21px }
+    .no-js .interactive { display: none }
+    .no-js .hero-inner { min-height: 0; padding-bottom: 32px }
+    .no-js .screen-area { min-height: min(83vw, 430px) }
+    @keyframes appear { from { opacity: .08; transform: translateY(17px) } }
+    @keyframes reveal { from { opacity: 0 } to { opacity: 1 } }
+    @keyframes float { 50% { transform: translate3d(0,-1.35%,0) rotate(.85deg) } }
+    @media (prefers-reduced-motion: no-preference) {
+      .copy { animation: appear .66s cubic-bezier(.19,.76,.23,1) backwards }
+      .rail { animation: appear .62s .15s ease-out backwards }
+      .still { animation: reveal .28s .27s both }
+      .screen-area canvas { animation: reveal .27s both }
+      .display.drift { animation: float 5.2s ease-in-out infinite }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .outline:hover { background: #ede2ff1a; border-color: #ffffff77 }
+      .pill:hover, .round:hover { transform: translateY(-3px) }
+      .watch:hover { background: #ffe968; box-shadow: 0 9px 45px #ffd9243b }
+      .choice:hover { transform: translateY(-6px) scale(1.05) }
+      .choice:not([aria-pressed=true]):hover::after { inset: -4px; box-shadow: 0 0 0 2px #fff9 }
+      .tip:hover .tooltip { visibility: visible; opacity: 1; transform: translate(-50%, 0) }
+      .card:hover { transform: translateY(-5px); border-color: #916affb3; background: #231c38 }
+      .round:active, .pill:active, .choice:active { transform: scale(.94) }
+    }
+    @media (hover: none) {
+      .round:active, .grid-link:active { background: #ffffff30 }
+      .watch:active, .choice:active { filter: brightness(.87) }
+    }
+
+    @media (max-width: 1100px) {
+      :root { --edge: 5vw }
+      .copy { width: 50%; margin-left: 0 }
+      .rail { gap: 2vw }
+      .choice[aria-pressed=true]::after { inset: -5px; box-shadow: 0 0 0 2px var(--lemon), 0 0 20px #ffcc2933 }
+      .directory ol { grid-template-columns: repeat(2,minmax(0,1fr)) }
+      .summary { max-width: 91%; font-size: 17px }
+      .eyebrow { gap: 11px }
+      .title { margin-top: .26em; margin-bottom: .39em }
+    }
+    @media (min-width: 801px) and (max-height: 790px) {
+      .topbar { padding-top: 22px }
+      .feature { min-height: clamp(420px, 68vh, 530px) }
+      .rail { padding-bottom: 35px; padding-top: 15px }
+      .copy { padding-block: 36px }
+      .actions { margin-top: 25px }
+    }
+    @media (max-width: 800px), (max-aspect-ratio: 4/5) and (max-width: 1024px) {
+      :root { --edge: clamp(20px, 5vw, 48px) }
+      .hero-inner { min-height: min(100svh, 1230px) }
+      .topbar { padding-top: max(16px, 2.1svh); padding-bottom: 0 }
+      .brand { font-size: clamp(21px, 5.6vw, 32px); gap: 7px }
+      .nav { gap: 9px }
+      .round { width: 43px; height: 43px }
+      .grid-link { min-height: 43px; font-size: 14px; gap: 8px; padding-inline: 15px }
+      .grid-link svg { width: 16px; height: 16px }
+      .sound svg { width: 19px; height: 19px }
+      .sky { background: radial-gradient(ellipse 100% 51% at 53% 29%, #381c70, transparent 84%), #0c091c }
+      .cloud { height: 57%; background: radial-gradient(ellipse at 50% 51%, #8250ff91, transparent 63%); background: radial-gradient(ellipse at 50% 51%, color-mix(in srgb, var(--channel) 62%, transparent), transparent 63%) }
+      .feature { display: grid; grid-template-rows: 1fr auto; align-items: center; justify-items: center; min-height: 0 }
+      .copy { grid-row: 2; width: 100%; padding: 0; text-align: center; align-self: start; margin: 0 }
+      .screen-area { grid-area: 1/1; position: relative; top: 0; left: auto; height: 100%; width: min(118vw, 850px); min-height: clamp(270px, min(79vw, 36svh), 490px); max-height: 580px; margin-inline: -20vw }
+      .eyebrow, .actions { justify-content: center; margin-inline: auto }
+      .eyebrow { gap: 12px; font-size: 14px }
+      .signal { height: 14px; gap: 2px }
+      .signal i { height: calc(3px + var(--i) * 2.6px); width: 3px }
+      .dash { width: 23px }
+      .title { margin: .16em auto .4em; font-size: min(calc(var(--size, 7.36) * 1.84vw), calc(var(--size, 7.36) * 10.2px)) }
+      .summary { margin: 0 auto; font-size: clamp(16px, 2.83vw, 19px); line-height: 1.45; max-width: min(100%, 26em); text-wrap: balance }
+      .actions { gap: 13px; margin-top: clamp(18px, 2.7svh, 32px) }
+      .watch { min-height: 54px; font-size: 17px; padding-inline: 24px; gap: 11px }
+      .watch .exit { width: 18px; margin-left: 3px }
+      .watch .youtube { width: 24px }
+      .shuffle { width: 54px; height: 54px }
+      .shuffle svg { width: 22px; height: 22px }
+      .rail { align-self: end; padding-block: clamp(17px, 3.1svh, 40px) clamp(32px, 5.2svh, 68px); gap: 8px; width: 100%; min-width: 0 }
+      .hero-inner { grid-template-columns: minmax(0,1fr) }
+      .strip { margin-inline: 0; padding: 11px 10px; overflow-x: auto; scrollbar-width: none; gap: clamp(16px, 3.5vw, 30px); scroll-snap-type: x proximity; overscroll-behavior-x: contain; mask-image: linear-gradient(90deg, transparent, black 9px, black calc(100% - 9px), transparent) }
+      .strip::-webkit-scrollbar { display: none }
+      .choice { --sz: clamp(49px, 10vw, 68px); scroll-snap-align: center }
+      .choice .tooltip { display: none }
+      .arrow { width: 42px; height: 42px }
+      .arrow svg { width: 21px; height: 21px }
+      .under { position: absolute; display: flex; align-items: center; justify-content: center; color: #afa8c7; gap: 7px; font-size: 13px; bottom: clamp(8px, 2.55svh, 29px) }
+      .under svg { width: 18px; height: 18px }
+      .directory { padding-top: 54px }
+      .section-head { padding-bottom: 24px }
+    }
+    @media (max-width: 680px) {
+      .directory ol { grid-template-columns: minmax(0,1fr); gap: 22px }
+    }
+    @media (max-width: 480px) {
+      .grid-link .wide { display: none }
+      .grid-link .compact { text-transform: capitalize }
+      .screen-area { min-height: clamp(236px, min(79vw, 35svh), 355px); max-height: 420px }
+      .rail { margin-inline: -5px; width: calc(100% + 10px); gap: 4px }
+      .strip { gap: 14px; padding-inline: 12px }
+      .choice { --sz: clamp(45px, calc((100vw - 2 * var(--edge) - 148px) / 4), 58px) }
+      .identity { padding: 16px 13px; gap: 11px }
+      .avatar { width: 43px; height: 43px }
+      .handle { font-size: 13px }
+    }
+    @media (max-width: 480px) and (min-height: 900px) {
+      .hero-inner { min-height: 895px }
+    }
+    @media (max-width: 365px), (max-height: 730px) and (max-width: 480px) {
+      .topbar { padding-top: 12px }
+      .screen-area { min-height: clamp(204px, 33vh, 242px) }
+      .summary { font-size: 15px; line-height: 1.4 }
+      .rail { padding-top: 10px; padding-bottom: 30px }
+      .under { bottom: 9px }
+      .eyebrow { font-size: 13px; gap: 8px }
+      .choice { --sz: clamp(44px, 12.3vw, 51px) }
+      .identity svg { width: 18px }
+      .nav { gap: 6px }
+      .grid-link { padding-inline: 12px }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto }
+      *, *::before, *::after { transition: none !important; animation: none !important }
+    }
+  </style>
+</head>
+<body class="no-js">
+  <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24">
+      <rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/>
+      <rect x="2" y="14" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 30 22">
+      <path fill-rule="evenodd" d="M29.2 4.3C28.8 2.6 27.7 1.4 25.9 1 23 .2 15 .2 15 .2S7 .2 4.1 1C2.3 1.4 1.2 2.6.8 4.3-.1 7.5-.1 14.5.8 17.7c.4 1.7 1.5 2.9 3.3 3.3 2.9.8 10.9.8 10.9.8s8 0 10.9-.8c1.8-.4 2.9-1.6 3.3-3.3.9-3.2.9-10.2 0-13.4ZM12 6.4l8 4.6-8 4.6Z"/>
+    </symbol>
+  </svg>
+  <span id="new-tab" class="sr-only">Abrir en YouTube en otra pestaña</span>
+  <main>
+    <section id="inicio" class="hero" aria-label="Estratigrafia Animations, selector de canales">
+      <div class="sky"></div><div class="cloud"></div>
+      <canvas class="dust" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <header class="topbar">
+          <a class="brand" href="#inicio" aria-label="Estratigrafia Animations, inicio">
+            <svg viewBox="0 0 46 40" aria-hidden="true">
+              <path d="m14 3 8 8 9-9" stroke="#ac8aff" stroke-width="3.6" fill="none"/>
+              <rect x="1" y="8" width="44" height="31" rx="10" fill="#9766ff"/>
+              <path d="M19 15.7c-1.4-.8-2.8.1-2.8 1.6v12.4c0 1.5 1.4 2.4 2.8 1.6l11-6.2a1.8 1.8 0 0 0 0-3.2Z" fill="white"/>
+            </svg><span class="bt">Estratigrafia<small>Animations</small></span>
+          </a>
+          <nav class="nav" aria-label="Controles">
+            <button type="button" class="sound outline round interactive" aria-label="Sonido al cambiar de canal" aria-pressed="false" title="Activar sonido">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h4L12 4v16l-5-4.5H3Z"/><path class="mute" d="m16.5 9.5 5 5m0-5-5 5"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+            </button>
+            <a class="grid-link outline pill" href="#canales" aria-label="Todos los canales">
+              <svg aria-hidden="true"><use href="#tiles"/></svg>
+              <span><span class="wide">Todos los </span><span class="compact">canales</span></span>
+            </a>
+          </nav>
+        </header>
+        <div class="feature">
+          <div class="copy">
+            <div id="info" aria-live="polite" aria-atomic="true">
+              <div class="eyebrow">
+                <span class="station">
+                  <span class="signal" aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span>
+                  <span id="number">Canal 01</span>
+                </span>
+                <span class="dash"></span>
+                <span id="topic">Biografías animadas</span>
+              </div>
+              <h1 class="title">Así <span>Empezó</span></h1>
+              <p class="summary">Antes de la fama hubo trabajos raros, tropiezos y primeras oportunidades. Así empezaron tus artistas, deportistas y creadores favoritos.</p>
+            </div>
+            <div class="actions">
+              <a class="watch pill" href="https://www.youtube.com/@asi_empezo" target="_blank" rel="noopener noreferrer" aria-label="Ver canal Así Empezó en YouTube, abre otra pestaña">
+                <svg class="youtube" aria-hidden="true"><use href="#play"/></svg>Ver canal<svg class="exit" aria-hidden="true"><use href="#up-right"/></svg>
+              </a>
+              <button class="round outline shuffle tip interactive" type="button" aria-label="Canal al azar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2.1c5.6 0 7.5 12 13 12H21m-3-3 3 3-3 3M3 18h2.1c2 0 3.3-1.4 4.5-3.4m4.8-5.3C15.7 7.2 16.8 6 19 6h2m-3-3 3 3-3 3"/></svg>
+                <span class="tooltip" aria-hidden="true">Canal al azar</span>
+              </button>
+            </div>
+          </div>
+          <div class="screen-area">
+            <div class="display"><img class="still" src="tv-01.webp" alt="" fetchpriority="high"></div>
+            <button type="button" class="tune interactive" aria-label="Cambiar al siguiente canal" tabindex="-1"></button>
+          </div>
+        </div>
+        <div class="rail interactive" role="group" aria-label="Selecciona un canal">
+          <button type="button" class="arrow prev round outline" aria-label="Canal anterior"><svg style="transform:rotate(180deg)" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="strip"></div>
+          <button type="button" class="arrow next round outline" aria-label="Canal siguiente"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span class="under" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/></svg>Desliza para cambiar de canal</span>
+        </div>
+      </div>
+    </section>
+    <section id="canales" class="wrap directory" aria-labelledby="all">
+      <div class="section-head">
+        <h2 id="all">Todos los canales<span>12</span></h2>
+        <a class="outline round" href="#inicio" aria-label="Volver al selector"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 11 7-7 7 7m-7-7v16"/></svg></a>
+      </div>
+      <ol role="list">
+          <li data-color="#8655ff" data-size="7.36">
+            <a class="card" href="https://www.youtube.com/@asi_empezo" target="_blank" rel="noopener noreferrer" aria-labelledby="t0 h0 new-tab">
+              <img class="banner" src="asi_empezo-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="asi_empezo-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t0">Así Empezó</h3><span class="handle" id="h0">@asi_empezo</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Biografías animadas</span>
+              <p hidden>Antes de la fama hubo trabajos raros, tropiezos y primeras oportunidades. Así empezaron tus artistas, deportistas y creadores favoritos.</p>
+            </a>
+          </li>
+          <li data-color="#c93d64" data-size="7.36">
+            <a class="card" href="https://www.youtube.com/@linea_3am" target="_blank" rel="noopener noreferrer" aria-labelledby="t1 h1 new-tab">
+              <img class="banner" src="linea3am-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="linea3am-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t1">Línea 3 AM</h3><span class="handle" id="h1">@linea_3am</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Terror y misterio</span>
+              <p hidden>A las tres de la mañana suena el teléfono. Al otro lado, alguien cuenta lo que vio y todavía no logra explicar.</p>
+            </a>
+          </li>
+          <li data-color="#3764fc" data-size="7.36">
+            <a class="card" href="https://www.youtube.com/@quehubierapasadomx" target="_blank" rel="noopener noreferrer" aria-labelledby="t2 h2 new-tab">
+              <img class="banner" src="y_si_mx-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="y_si_mx-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t2">¿Y si…? MX</h3><span class="handle" id="h2">@quehubierapasadomx</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Ciencia y ficción</span>
+              <p hidden>¿Y si México se quedara sin internet una semana? Una pregunta improbable, datos reales y una animación que lleva la idea hasta el final.</p>
+            </a>
+          </li>
+          <li data-color="#ff8246" data-size="6.29">
+            <a class="card" href="https://www.youtube.com/@asifuncionamex" target="_blank" rel="noopener noreferrer" aria-labelledby="t3 h3 new-tab">
+              <img class="banner" src="asi_funciona-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="asi_funciona-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t3">Así Funciona</h3><span class="handle" id="h3">@asifuncionamex</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Ingeniería</span>
+              <p hidden>¿Qué pasa dentro de un motor, un elevador o una presa? Mira cómo encaja cada pieza en estas máquinas animadas.</p>
+            </a>
+          </li>
+          <li data-color="#c95b32" data-size="4.95">
+            <a class="card" href="https://www.youtube.com/@lasleyendasdelatinoamerica" target="_blank" rel="noopener noreferrer" aria-labelledby="t4 h4 new-tab">
+              <img class="banner" src="leyendas-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="leyendas-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t4">Las Leyendas de Latinoamerica</h3><span class="handle" id="h4">@lasleyendasdelatinoamerica</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Mitos y leyendas</span>
+              <p hidden>A la luz de una vela, un narrador te lleva de los Andes al Caribe para descubrir las leyendas y los pueblos que las cuentan.</p>
+            </a>
+          </li>
+          <li data-color="#fe6585" data-size="5.45">
+            <a class="card" href="https://www.youtube.com/@diariodeprepa" target="_blank" rel="noopener noreferrer" aria-labelledby="t5 h5 new-tab">
+              <img class="banner" src="diario_de_prepa-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="diario_de_prepa-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t5">Diario de Prepa</h3><span class="handle" id="h5">@diariodeprepa</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Serie animada</span>
+              <p hidden>Tu primer día de prepa, un mensaje en el grupo y esa persona que te gusta. Vive el curso con la misma pandilla, cinco días por episodio.</p>
+            </a>
+          </li>
+          <li data-color="#e57736" data-size="6.3">
+            <a class="card" href="https://www.youtube.com/@sobreviviamx" target="_blank" rel="noopener noreferrer" aria-labelledby="t6 h6 new-tab">
+              <img class="banner" src="sobrevivi_a-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="sobrevivi_a-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t6">Sobreviví a…</h3><span class="handle" id="h6">@sobreviviamx</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Supervivencia</span>
+              <p hidden>Un naufragio, una montaña, un desierto. Historias reales de quienes lograron volver y las decisiones que les salvaron la vida.</p>
+            </a>
+          </li>
+          <li data-color="#0da196" data-size="5.9">
+            <a class="card" href="https://www.youtube.com/@mexicodeantesito" target="_blank" rel="noopener noreferrer" aria-labelledby="t7 h7 new-tab">
+              <img class="banner" src="mexico_antesito-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="mexico_antesito-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t7">México de Antesito</h3><span class="handle" id="h7">@mexicodeantesito</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Historia de México</span>
+              <p hidden>Inés abre su cuaderno y te lleva del mercado de Tlatelolco al Mundial del 70. Descubre cómo se vivía en el México de antes.</p>
+            </a>
+          </li>
+          <li data-color="#317adf" data-size="5.85">
+            <a class="card" href="https://www.youtube.com/@loresolviolaciencia" target="_blank" rel="noopener noreferrer" aria-labelledby="t8 h8 new-tab">
+              <img class="banner" src="lo_resolvio_la_ciencia-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="lo_resolvio_la_ciencia-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t8">Lo Resolvió la Ciencia</h3><span class="handle" id="h8">@loresolviolaciencia</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Ciencia forense</span>
+              <p hidden>Una fibra o una huella pueden cambiar el rumbo de una investigación. Sigue la pista del laboratorio a la resolución de un caso real.</p>
+            </a>
+          </li>
+          <li data-color="#844eff" data-size="6.8">
+            <a class="card" href="https://www.youtube.com/@sinquebrar" target="_blank" rel="noopener noreferrer" aria-labelledby="t9 h9 new-tab">
+              <img class="banner" src="sin_quebrar-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="sin_quebrar-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t9">Sin Quebrar</h3><span class="handle" id="h9">@sinquebrar</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Finanzas para jóvenes</span>
+              <p hidden>De tus primeros pesos a tu primera cuenta. Ideas para ahorrar, reconocer estafas y entender las deudas sin enredarte.</p>
+            </a>
+          </li>
+          <li data-color="#ee7746" data-size="6.1">
+            <a class="card" href="https://www.youtube.com/@crianzaencorto" target="_blank" rel="noopener noreferrer" aria-labelledby="t10 h10 new-tab">
+              <img class="banner" src="crianza_en_corto-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="crianza_en_corto-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t10">Crianza en Corto</h3><span class="handle" id="h10">@crianzaencorto</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Familia</span>
+              <p hidden>Berrinches en el súper, peleas entre hermanos y cinco minutos más de pantalla. Familias mexicanas animadas ensayan soluciones con humor.</p>
+            </a>
+          </li>
+          <li data-color="#5755db" data-size="5.86">
+            <a class="card" href="https://www.youtube.com/@howtheystartedtv" target="_blank" rel="noopener noreferrer" aria-labelledby="t11 h11 new-tab">
+              <img class="banner" src="how_they_started-banner.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+              <div class="identity">
+                <img class="avatar" src="how_they_started-photo.jpg" width="800" height="800" loading="lazy" decoding="async" alt="">
+                <div><h3 id="t11">How They Started</h3><span class="handle" id="h11">@howtheystartedtv</span></div>
+                <svg aria-hidden="true"><use href="#up-right"/></svg>
+              </div>
+              <span class="genre" hidden>Biografías en inglés</span>
+              <p hidden>El primer trabajo, el fracaso y el golpe de suerte que cambió todo. Minidocumentales animados en inglés sobre la vida antes de la fama.</p>
+            </a>
+          </li>
+      </ol>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+
+  (() => {
+    'use strict';
+    const $ = s => document.querySelector(s);
+    const hero = $('.hero'), stage = $('.screen-area'), strip = $('.strip'), preview = $('.still');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const slow = navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4 || navigator.connection?.saveData;
+    const pad = n => String(n + 1).padStart(2,'0');
+    const channels = Array.from(document.querySelectorAll('.directory li'), item => ({
+      name: item.querySelector('h3').textContent,
+      genre: item.querySelector('.genre').textContent,
+      text: item.querySelector('p').textContent,
+      url: item.querySelector('a').href,
+      src: item.querySelector('.avatar').getAttribute('src'),
+      color: item.dataset.color, size: item.dataset.size
+    }));
+    const total = channels.length;
+    let active = 0, scene = null, audio = null, soundOn = false;
+
+    function chime() {
+      if (!soundOn || !audio) return;
+      if (audio.state === 'suspended') audio.resume().catch(() => {});
+      const start = audio.currentTime;
+      [440, 660].forEach((hz,i) => {
+        const osc = audio.createOscillator(), amp = audio.createGain();
+        const t = start + i * .056;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(hz * .8,t);
+        osc.frequency.exponentialRampToValueAtTime(hz,t+.04);
+        amp.gain.setValueAtTime(.0001,t);
+        amp.gain.exponentialRampToValueAtTime(.064,t+.008);
+        amp.gain.exponentialRampToValueAtTime(.0001,t+.18);
+        osc.connect(amp).connect(audio.destination);
+        osc.start(t); osc.stop(t+.2);
+      });
+    }
+    const sound = $('.sound');
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) sound.remove();
+    sound.onclick = () => {
+      try {
+        if (!audio) audio = new Audio();
+        soundOn = !soundOn;
+        sound.setAttribute('aria-pressed', String(soundOn));
+        sound.title = soundOn ? 'Silenciar' : 'Activar sonido';
+        chime();
+      } catch { sound.remove() }
+    };
+
+    const choices = channels.map((c,i) => {
+      const b = document.createElement('button');
+      b.className = 'choice tip'; b.type = 'button';
+      b.setAttribute('aria-label', 'Canal ' + (i+1) + ', ' + c.name);
+      b.setAttribute('aria-pressed', String(i === active));
+      b.setAttribute('aria-controls','info');
+      const img = new Image();
+      img.alt = ''; img.draggable = false; img.src = c.src;
+      const tip = document.createElement('span');
+      tip.className = 'tooltip'; tip.setAttribute('aria-hidden','true');
+      tip.textContent = c.name;
+      b.append(img, tip);
+      b.onclick = () => select(i);
+      strip.append(b);
+      return b;
+    });
+    function centerChoice(smooth = true) {
+      const b = choices[active];
+      if (strip.scrollWidth <= strip.clientWidth + 1) return;
+      const x = strip.scrollLeft + b.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+      strip.scrollTo({ left: x + (b.offsetWidth-strip.clientWidth)/2, behavior: smooth && !reduce.matches ? 'smooth' : 'instant' });
+    }
+    function select(i) {
+      const next = (i + total) % total;
+      if (next === active) { scene?.zoom(); centerChoice(); return }
+      choices[active].setAttribute('aria-pressed','false');
+      active = next;
+      choices[active].setAttribute('aria-pressed','true');
+      const c = channels[active];
+      $('#number').textContent = 'Canal ' + pad(active);
+      $('#topic').textContent = c.genre;
+      const split = c.name.lastIndexOf(' ')+1;
+      const mark = document.createElement('span');
+      mark.textContent = c.name.slice(split);
+      $('.title').replaceChildren(c.name.slice(0,split),mark);
+      $('.title').style.setProperty('--size',c.size);
+      $('.summary').textContent = c.text;
+      $('.watch').href = c.url;
+      $('.watch').setAttribute('aria-label', 'Ver canal ' + c.name + ' en YouTube, abre otra pestaña');
+      hero.style.setProperty('--channel',c.color);
+      if (scene) scene.switchTo(active);
+      else preview.src = 'tv-' + pad(active) + '.webp';
+      if (!reduce.matches && Element.prototype.animate) {
+        $('#info').animate([{opacity:.34,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:290,easing:'ease-out'});
+        if (!scene) preview.animate([{transform:'scale(.95) rotate(-3deg)'},{transform:'scale(1.035)'},{transform:'none'}],{duration:420});
+      }
+      centerChoice();
+      chime();
+    }
+    const step = n => select(active + n);
+    $('.prev').onclick = () => step(-1);
+    $('.next').onclick = () => step(1);
+    $('.shuffle').onclick = () => step(1 + Math.floor(Math.random()*(total-1)));
+    document.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || hero.getBoundingClientRect().bottom < innerHeight*.25) return;
+      if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+      e.preventDefault();
+      step(e.key === 'ArrowRight' ? 1 : -1);
+      if (strip.contains(document.activeElement)) choices[active].focus({preventScroll:true});
+    });
+    let touch = null, suppressClick = 0;
+    const feature = $('.feature');
+    feature.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.target.closest('.actions')) return;
+      touch = { x:e.clientX, y:e.clientY, id:e.pointerId };
+    });
+    window.addEventListener('pointerup', e => {
+      if (e.pointerId !== touch?.id) return;
+      const dx = e.clientX-touch.x, dy = e.clientY-touch.y;
+      touch = null;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)*1.3) {
+        suppressClick = performance.now()+340;
+        step(dx < 0 ? 1 : -1);
+      }
+    });
+    window.addEventListener('pointercancel', () => touch = null);
+    $('.tune').onclick = () => { if (performance.now()>suppressClick) step(1) };
+    document.body.classList.remove('no-js');
+
+    // Un cielo estático por tamaño de pantalla. El modelo y los objetos sí se mueven.
+    function sky() {
+      const canvas = $('.dust'), ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const d = Math.min(devicePixelRatio, slow ? 1 : 1.5);
+      canvas.width = w*d; canvas.height = h*d; ctx.scale(d,d);
+      let seed = 832;
+      const rnd = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
+      const rect = stage.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      const cx = rect.left - hr.left + rect.width*.5, cy = rect.top - hr.top + rect.height*.51;
+      const unit = Math.min(rect.width / 10.3, rect.height / 7.9);
+      for (let j=0; j<Math.floor(w*h/1850); j++) {
+        const x=rnd()*w, y=rnd()*h;
+        ctx.fillStyle = 'rgba(207,197,255,' + ((.16+.75*rnd()) * (x<w*.44 && y>h*.2 ? .4 : 1)) + ')';
+        ctx.beginPath(); ctx.arc(x,y,.27+Math.pow(rnd(),4)*1.05,0,Math.PI*2); ctx.fill();
+      }
+      ctx.save();
+      ctx.translate(cx,cy); ctx.rotate(-.37);
+      const stroke = ctx.createLinearGradient(-unit*4.7,0,unit*4.7,0);
+      ['#9e87ff08','#bba4ff63','#caa9ff18','#d6c5ff55','#a887ff15'].forEach((c,i) => stroke.addColorStop(i/4,c));
+      ctx.strokeStyle=stroke;
+      for (const [a,b] of [[4.56,1.65],[5.27,2.13]]) {
+        ctx.beginPath(); ctx.ellipse(0,0,a*unit,b*unit,0,0,Math.PI*2); ctx.stroke();
+      }
+      ctx.restore();
+      function sparkle(x,y,r,c) {
+        ctx.save(); ctx.translate(cx+x*unit,cy+y*unit); ctx.scale(r*unit,r*unit);
+        ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(0, -1);
+        for (let j=0;j<4;j++){ctx.quadraticCurveTo(.09,-.1,.76,0);ctx.rotate(Math.PI/2)}
+        ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+      sparkle(-3.01,-2.07,.14,'#fff9c7');
+      sparkle(1.9,-2.47,.115,'#fff');
+      sparkle(3.58,.43,.105,'#e9e0ff');
+      sparkle(-2.52,2.77,.087,'#bbbaff');
+      sparkle(-3.87,-.94,.054,'#dac4fc');
+      sparkle(2.56,2.45,.12,'#fffbee');
+    }
+    sky();
+    const sizeChange = () => { sky(); centerChoice(false); scene?.resize() };
+    if ('ResizeObserver' in window) new ResizeObserver(sizeChange).observe(stage);
+    else window.addEventListener('resize',sizeChange);
+    if (window.THREE) {
+      try { scene = createTV(window.THREE) }
+      catch (err) { console.warn('Vista estática de Estratigrafia Animations.',err.message) }
+    }
+
+    function createTV(T) {
+      const canvas = document.createElement('canvas');
+      const compact = slow || stage.clientWidth < 620;
+      const display = $('.display');
+      const smoothEdges = !(navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2);
+      const context = canvas.getContext('webgl2',{alpha:true,antialias:smoothEdges,powerPreference:'low-power',premultipliedAlpha:true}) ||
+        canvas.getContext('webgl',{alpha:true,antialias:smoothEdges,powerPreference:'low-power',premultipliedAlpha:true});
+      if (!context) return null;
+      const renderer = new T.WebGLRenderer({canvas,context,alpha:true,antialias:smoothEdges});
+      renderer.setClearColor(0,0);
+      canvas.setAttribute('aria-hidden','true');
+      // En file:// mostramos la foto bajo el cristal con la misma proyección de cámara.
+      const local = location.protocol === 'file:';
+      const picture = document.createElement('div'), photo = new Image();
+      picture.className = 'local-picture'; photo.alt = ''; picture.append(photo);
+      const frameMatrix = new T.Matrix4();
+      const screenMatrix = new T.Matrix4().makeScale(3.64/720,-2.84/560,1).setPosition(-1.82,1.42,1.322);
+      const universe = new T.Scene(), camera = new T.PerspectiveCamera(35,1,.1,50);
+      const set = new T.Group(), pi = Math.PI, turn = 2*pi;
+      universe.add(set);
+      const tint = new T.Color(channels[0].color);
+      const finish = new T.ShaderMaterial({
+        uniforms: {tint: {value: tint}},
+        vertexShader: `
+          attribute vec3 paint;
+          attribute vec2 surface;
+          uniform vec3 tint;
+          varying vec3 vN, vEye, base;
+          varying float gloss;
+          void main(){
+            vec4 p=modelViewMatrix*vec4(position,1.);
+            vEye=-p.xyz;
+            vN=normalMatrix*normal;
+            base=paint*mix(vec3(1.),tint,surface.x);
+            gloss=surface.y;
+            gl_Position=projectionMatrix*p;
+          }`,
+        fragmentShader: `
+          varying vec3 vN, vEye, base;
+          varying float gloss;
+          float light(vec3 ray,vec3 spot,float sharpness){
+            return pow(max(dot(ray,normalize(spot)),.0),sharpness);
+          }
+          void main(){
+            vec3 n=normalize(vN), v=normalize(vEye), r=reflect(-v,n);
+            float edge=pow(1.-clamp(dot(v,n),0.,1.),3.);
+            float key=max(0.,dot(n,normalize(vec3(-.6,.85,.72))));
+            float fill=max(0.,dot(n,normalize(vec3(.25,-.3,.85))));
+            vec3 c=base*(.39+.57*key+.26*fill+.20*n.y);
+            c+=base*vec3(.16,.04,.31)*max(0.,n.y);
+            vec3 lights=vec3(.98,.89,1.)*light(r,vec3(-.55,.88,.36),12.)*.47
+              +vec3(.45,.36,1.)*light(r,vec3(.05,.7,-.85),8.)*.56
+              +vec3(.27,.46,1.)*light(r,vec3(-.94,.1,-.6),8.)*.83
+              +vec3(.89,.14,.63)*light(r,vec3(.25,-.90,-.44),7.)*.7
+              +vec3(.84,.44,.38)*light(r,vec3(.85,.19,-.64),10.)*.47;
+            float band=smoothstep(.38,.44,r.y)*(1.-smoothstep(.77,.79,r.y));
+            float strip=smoothstep(.965,.994,r.x*.958+r.y*.12+r.z*.25);
+            lights+=vec3(.8,.76,1.)*(band*.17+strip*.27);
+            c+=lights*min(gloss,1.);
+            c+=edge*(vec3(.50,.32,.92)+vec3(.37,.3,.0)*max(n.y,0.))*(.16+.65*min(gloss,1.));
+            c+=.45*vec3(.93,.92,1.)*light(r,vec3(-.65,.38,.83),62.)*gloss;
+            if(gloss>1.01){
+              float y=r.y;
+              vec3 chrome=mix(vec3(.13,.07,.23),vec3(.7,.67,.87),smoothstep(-.12,.61,y));
+              chrome+=vec3(.7)*smoothstep(.3,.48,y)*(1.-smoothstep(.56,.67,y));
+              chrome+=vec3(.46,.35,.66)*(1.-smoothstep(-.62,-.15,y));
+              chrome+=vec3(.48)*smoothstep(.65,.96,abs(r.x));
+              c=mix(c,base*chrome+lights*.6+edge*vec3(.34,.14,.4),gloss-1.);
+            }
+            gl_FragColor=vec4(c,1.);
+          }`
+      });
+
+      // Anillos concéntricos de la carcasa, el bisel y el cristal curvo del tubo.
+      function shell(rings, cap=true, steps=compact ? 6 : 8) {
+        const pos=[], uv=[], idx=[], count=steps*4;
+        const w0=rings[0][0], h0=rings[0][1];
+        rings.forEach(([w,h,r,z],k) => {
+          for(let s=0; s<count; s++){
+            const quadrant=Math.floor(s/steps), angle=(quadrant + (s%steps)/(steps-1))*pi/2;
+            const x=(quadrant===0 || quadrant===3 ? 1:-1)*(w/2-r)+r*Math.cos(angle);
+            const y=(quadrant<2 ? 1:-1)*(h/2-r)+r*Math.sin(angle);
+            pos.push(x,y,z); uv.push(x/w0+.5,y/h0+.5);
+            if (k) {
+              const a=(k-1)*count+s, b=(k-1)*count+(s+1)%count;
+              idx.push(a,b,b+count,a,b+count,a+count);
+            }
+          }
+        });
+        if (cap){
+          const last=(rings.length-1)*count, center=pos.length/3;
+          pos.push(0,0,rings[rings.length-1][3]); uv.push(.5,.5);
+          for(let i=0;i<count;i++) idx.push(last+i,last+(i+1)%count,center);
+        }
+        const g=new T.BufferGeometry();
+        g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+        g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+        g.setIndex(idx); g.computeVertexNormals();
+        return g;
+      }
+      function box(w,h,d,r,b) {
+        // Las ranuras, botones y bases ocupan pocos píxeles.
+        if(r<.16) return shell([
+          [w,h,r,-d/2],[w,h,r,d/2-b],[w-2*b,h-2*b,Math.max(.002,r-b),d/2]
+        ],true,3);
+        const rings=[], steps=compact ? 3 : 4;
+        for(const side of [-1,1]){
+          for(let j=0; j<=steps; j++){
+            const a=(side===-1?steps-j:j)*pi/(2*steps), inset=b*(1-Math.cos(a));
+            rings.push([w-2*inset,h-2*inset,Math.max(.002,r-inset),side*(d/2-b+b*Math.sin(a))]);
+          }
+        }
+        return shell(rings);
+      }
+
+      // Cada objeto que se mueve de forma independiente comparte una sola malla.
+      function batch(){
+        const pos=[], nor=[], rgb=[], surf=[], idx=[];
+        function add(geo,x,y,z,paint,gloss=.63,rx=0,ry=0,rz=0){
+          const m=new T.Matrix4().makeRotationFromEuler(new T.Euler(rx,ry,rz));
+          geo.applyMatrix4(m.setPosition(x,y,z));
+          const attr=geo.attributes, start=pos.length/3;
+          const shade=typeof paint === 'number' ? paint : null;
+          const col=shade===null ? new T.Color(paint) : new T.Color(shade,shade,shade);
+          for(let i=0;i<attr.position.count;i++){
+            const j=i*3;
+            pos.push(attr.position.array[j],attr.position.array[j+1],attr.position.array[j+2]);
+            nor.push(attr.normal.array[j],attr.normal.array[j+1],attr.normal.array[j+2]);
+            rgb.push(col.r,col.g,col.b); surf.push(shade===null?0:1,gloss);
+          }
+          if(geo.index){ for(const i of geo.index.array) idx.push(start+i) }
+          else for(let i=0;i<attr.position.count;i++) idx.push(start+i);
+          geo.dispose();
+        }
+        function mesh(parent){
+          const geo=new T.BufferGeometry();
+          for (const [key,data,n] of [['position',pos,3],['normal',nor,3],['paint',rgb,3],['surface',surf,2]]) geo.setAttribute(key,new T.Float32BufferAttribute(data,n));
+          // Dibujar primero el frontal evita sombrear la carcasa detrás del cristal.
+          const front=[];
+          for (let i=idx.length-3;i>=0;i-=3) front.push(idx[i],idx[i+1],idx[i+2]);
+          geo.setIndex(front);
+          const obj=new T.Mesh(geo,finish);
+          parent.add(obj);
+          return obj;
+        }
+        return {add,mesh};
+      }
+
+      const body=batch(), add=body.add;
+      const segments=compact ? 24 : 32;
+      const disc=(r,d,r2=r) => new T.CylinderGeometry(r,r2,d,r<.1 ? 9 : segments);
+      const ball=(r,n=r<.14 ? 10 : compact ? 14 : 18) => new T.SphereGeometry(r,n,Math.ceil(.67*n));
+      const ring=(r,t) => new T.TorusGeometry(r,t,6,segments);
+      const black='#191533', ink='#0d0921', silver='#edebff', white='#f2edff';
+      // Caja trasera, junta, frente redondeado y rebaje de la pantalla.
+      add(box(5.09,3.52,1.68,.51,.37),0,0,-.46,.8,.74);
+      add(box(5.17,3.57,.14,.53,.05),0,0,.245,.27,.47);
+      add(box(5.28,3.66,.94,.55,.25),0,0,.75,1.06,.84);
+      const sx=-.45;
+      add(box(4.03,3.22,.14,.49,.064),sx,.015,1.196,.54,.48);
+      add(shell([[3.982,3.174,.477,1.214],[3.958,3.148,.472,1.29],[3.92,3.116,.465,1.312],[3.88,3.08,.47,1.31]],false),sx,.015,0,1.29,.82);
+      add(shell([
+        [3.91,3.106,.48,1.269],[3.896,3.093,.48,1.317],[3.85,3.05,.49,1.352],
+        [3.75,2.95,.48,1.366],[3.59,2.79,.46,1.348],[3.54,2.74,.46,1.313]
+      ],false),sx,.015,0,black,.55);
+      add(box(3.601,2.811,.089,.46,.029),sx,.015,1.279,ink,.14);
+      const dialX=1.97;
+      function knob(y,twist){
+        for(let i=-6;i<=6;i++){
+          const a=i*.37;
+          add(new T.PlaneGeometry(i%3 ? .012 : .021,i%3 ? .03 : .05),dialX-Math.sin(a)*.393,y+Math.cos(a)*.393,1.223,.35,.18,0,0,a);
+        }
+        add(disc(.36,.053),dialX,y,1.229,.39,.33,pi/2);
+        add(ring(.32,.031),dialX,y,1.254,.36,.55);
+        add(disc(.317,.115,.32),dialX,y,1.299,black,.5,pi/2);
+        add(ring(.297,.023),dialX,y,1.363,silver,1.74);
+        add(disc(.272,.067,.297),dialX,y,1.383,'#9988cc',.82,pi/2);
+        add(disc(.254,.018,.271),dialX,y,1.42,white,.82,pi/2);
+        add(ring(.224,.008),dialX,y,1.43,'#b1a3d1',.74);
+        add(box(.09,.437,.063,.044,.027),dialX,y,1.454,'#b5a8d7',.8,0,0,twist);
+        add(box(.036,.115,.012,.017,.005),dialX-.128*Math.sin(twist),y+.128*Math.cos(twist),1.487,ink,.25,0,0,twist);
+      }
+      knob(1.047,-.59);
+      knob(.197,.92);
+      for(let i=0;i<7;i++){
+        const y=-.416-.105*i;
+        add(box(.572,.073,.031,.036,.014),dialX,y-.016,1.22,1.4,.4);
+        add(box(.58,.068,.027,.033,.012),dialX,y,1.23,.34,.28);
+        add(new T.PlaneGeometry(.51,.036),dialX,y+.006,1.245,ink,.07);
+      }
+      add(disc(.096,.04),dialX-.173,-1.336,1.227,black,.45,pi/2);
+      add(ball(.057),dialX-.173,-1.336,1.249,'#73ffbc',.86);
+      add(box(.234,.106,.047,.05,.02),dialX+.081,-1.336,1.242,.44,.51);
+      for(let i=0;i<8;i++){
+        const z=.11-i*.142;
+        add(box(.068,1.32,.05,.034,.022),2.544,.34,z,.36,.44,0,pi/2);
+      }
+      for(let side of [-1,1]){
+        add(box(.73,.51,.63,.12,.11),side*1.83,-1.89,.68,black,.63,0,0,side*.16);
+        add(box(.74,.11,.65,.05,.04),side*1.834,-2.015,.68,.6,.73,0,0,side*.16);
+      }
+      add(disc(.45,.09),0,1.847,-.08,.38,.75);
+      add(new T.SphereGeometry(.339,segments,7,0,turn,0,pi/2),0,1.855,-.08,black,.95);
+      for (const side of [-1,1]) {
+        const a=side*(side<0?.695:.586);
+        const len=side<0?1.61:1.77;
+        function rod(geo,h,mat,gloss){
+          add(geo,Math.sin(a)*h,1.906+Math.cos(a)*h,-.08,mat,gloss,0,0,-a);
+        }
+        rod(disc(.038,len),len*.5,silver,1.94);
+        rod(disc(.052,len*.48),len*.24,silver,1.56);
+        rod(disc(.059,.08),len*.48,black,.91);
+        rod(disc(.066,.16),.33,.88,.81);
+        rod(ball(.116),len,1.33,.98);
+      }
+      body.mesh(set);
+
+      const glassRings=[], layers=compact ? 8 : 12;
+      for(let j=0;j<layers;j++){
+        const a=1-j/layers;
+        glassRings.push([3.546*a,2.744*a,.462*a,1.322+.172*(1-a*a)]);
+      }
+      const tubeUniforms = {photo:{value:null}, channel:{value:0}, change:{value:1}, lines:{value:260}};
+      const tube=new T.Mesh(shell(glassRings),new T.ShaderMaterial({
+        uniforms:tubeUniforms,
+        defines: local ? {LOCAL_SCREEN:1} : {},
+        vertexShader:`
+          varying vec2 at;
+          void main(){
+            at=uv;
+            gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+          }`,
+        fragmentShader:`
+          varying vec2 at;
+          uniform sampler2D photo;
+          uniform float channel, change, lines;
+          float noise(vec2 p){return fract(52.982*fract(.06711*p.x+.005837*p.y));}
+          float glint(vec2 p, float r){
+            vec2 q=abs(p)/r;
+            return (1.-smoothstep(.13,.18,q.x*q.y+.14*dot(q,q)));
+          }
+          void main(){
+            vec2 p=at-.5;
+            float d=dot(p,p);
+            float flicker=pow(1.-change,3.);
+            float sweep=at.y+.13*at.x+pow(at.x-.42,2.)*.14;
+            float shine=(.14*smoothstep(.77,.79,sweep)+.14*smoothstep(.96,1.16,sweep))*(1.-at.x*.65);
+            float scan=sin(at.y*6.283185*lines);
+            #ifdef LOCAL_SCREEN
+              float white=shine+flicker*noise(gl_FragCoord.xy)*.55;
+              gl_FragColor=vec4(vec3(white),min(1.,white+.22*d+.021*(1.-scan)));
+              return;
+            #endif
+            float shake=noise(vec2(floor(p.y*27.),change))-.5;
+            vec2 coord=p*vec2(1.293,1.)*(.929+.17*d);
+            coord.x+=shake*flicker*.158;
+            if(channel>4.5 && channel<5.5) coord*=1.015;
+            vec3 c=texture2D(photo,coord+.5).rgb;
+            if(channel<.5){
+              float yellow=smoothstep(.35,.66,c.r-c.b)*smoothstep(.55,.71,c.g);
+              float ray=step(.55,cos(atan(p.y,p.x)*17.));
+              float edge=smoothstep(.11,.33,d);
+              c=mix(c,vec3(1.,.72,.025),edge*yellow*(.7+.3*ray));
+              c.g-=yellow*ray*.068*smoothstep(.045,.26,d);
+              c+=vec3(.04,.19,.93)*(glint(p-vec2(-.349,.195),.05)+glint(p-vec2(.343,-.079),.039)+glint(p-vec2(.296,.339),.019));
+            }
+            c*=1.04-.26*d-.18*smoothstep(.265,.46,d);
+            c+=.019*scan;
+            c=mix(c,vec3(noise(gl_FragCoord.xy+change)),flicker*.86);
+            c+=vec3(.92,.92,1.)*shine;
+            c+=.047*smoothstep(.29,.45,d);
+            gl_FragColor=vec4(c,1.);
+          }`
+      }));
+      tube.position.set(sx,.015,0);
+      tube.renderOrder=-1;
+      set.add(tube);
+
+      // Accesorios orbitales, con perfiles biselados y diferentes profundidades.
+      function charm(points,bevel) {
+        const shape=new T.Shape();
+        const pts=points.map(p=>new T.Vector2(...p));
+        pts.forEach((v,i)=>{
+          const u=pts[(i+pts.length-1)%pts.length], w=pts[(i+1)%pts.length];
+          const a=v.clone().lerp(u,.18), b=v.clone().lerp(w,.18);
+          if(i) shape.lineTo(a.x,a.y); else shape.moveTo(a.x,a.y);
+          shape.quadraticCurveTo(v.x,v.y,b.x,b.y);
+        });
+        shape.closePath();
+        const geo = new T.ExtrudeGeometry(shape, {depth:.105,bevelEnabled:true,bevelSegments:compact ? 3 : 4,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:4});
+        geo.center();
+        return geo;
+      }
+      const floating=[];
+      function satellite(geometry,color,gloss,x,y,z,rx=0,ry=0,rz=0){
+        const b=batch(); b.add(geometry,0,0,0,color,gloss);
+        const obj=b.mesh(universe);
+        floating.push({obj,x,y,z,rx,ry,rz});
+      }
+      const lightning=charm([[-.06,.59],[.25,.59],[.06,.112],[.3,.112],[-.15,-.585],[-.068,-.071],[-.315,-.071]],.052);
+      satellite(lightning,'#ffcb13',.93,3.03,1.95,.48,-.1,-.32,-.29);
+      const star=[];
+      for(let j=0;j<10;j++){
+        const a=(j/10)*turn+.5*pi, r=j%2 ? .226 : .435;
+        star.push([Math.cos(a)*r,Math.sin(a)*r]);
+      }
+      satellite(charm(star,.059),'#ff789e',1.,-3.29,-1.7,.77,-.25,.41,.24);
+      satellite(new T.TorusGeometry(.311,.115,compact ? 10 : 12,segments),'#9682ff',1.,-3.36,1.51,-.48,-.49,.77,-.31);
+      satellite(ball(.228),'#fe7e44',.93,3.13,-1.71,1.);
+      satellite(ball(.129),'#c2aeff',1.47,2.3,2.37,-1.3);
+      satellite(ball(.084),'#ffda3b',1.,-3.89,-.336,.4);
+      satellite(ball(.068),'#a58aff',1.,1.23,-2.94,.06);
+
+      let ratio, ceiling=2, w=0, h=0, frame=0, last=0, spent=0, intro=0, pulse=0, switchTime=0;
+      let mx=0, my=0, dx=0, dy=0, focus=0, zoom=0, visible=true, ready=false, lost=false;
+      let count=0, sum=0, economic=slow;
+      const minRatio=Math.min(devicePixelRatio,1.15);
+      const textures=new Map(), target=new T.Color(channels[0].color);
+      function resize(){
+        w=stage.clientWidth; h=stage.clientHeight;
+        if(!w || !h) return;
+        const maxPixels=slow ? 440000 : 1240000;
+        ratio=Math.min(devicePixelRatio,slow ? 1.25 : 2,Math.sqrt(maxPixels/(w*h)),ceiling);
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(w,h,false);
+        camera.aspect=w/h;
+        camera.fov=2 * Math.atan(Math.max(7.88,10.28*h/w)/39)*180/pi;
+        camera.updateProjectionMatrix();
+        tubeUniforms.lines.value=Math.min(Math.round(h*ratio*.186),176);
+        wake();
+      }
+      function putPhoto(i){
+        const img=choices[i].querySelector('img');
+        if(!img.complete || !img.naturalWidth){
+          img.addEventListener('load',()=>{ if(active===i) putPhoto(i) },{once:true});
+          return;
+        }
+        if (local) {
+          photo.src = img.src;
+          picture.style.backgroundImage='url("'+img.src+'")';
+          picture.classList.toggle('sun',i===0);
+        } else if (!textures.has(i)) {
+          const tex = new T.Texture(img);
+          tex.generateMipmaps=renderer.capabilities.isWebGL2;
+          tex.minFilter=tex.generateMipmaps?T.LinearMipmapLinearFilter:T.LinearFilter;
+          tex.needsUpdate=true;
+          textures.set(i,tex);
+        }
+        tubeUniforms.photo.value=textures.get(i) || null;
+        tubeUniforms.channel.value=i;
+        target.set(channels[i].color);
+        ready=true;
+        if (textures.size>(slow ? 2 : 4)) {
+          const key=Array.from(textures.keys()).find(k=>k!==active);
+          textures.get(key).dispose(); textures.delete(key);
+        }
+        wake();
+      }
+      function switchTo(i) {
+        pulse=1; switchTime=.285;
+        putPhoto(i);
+      }
+      function wake(){
+        if(!frame && visible && ready && !document.hidden && !lost) frame=requestAnimationFrame(draw);
+      }
+      function draw(now) {
+        frame=0;
+        if (!visible || document.hidden || lost || !ready) return;
+        const motion=!reduce.matches;
+        const dt=Math.min(.065,(now-(last||now-17))*.001);
+        last=now;
+        spent+=dt;
+        const t=motion?spent:0;
+        intro=motion?Math.min(1,intro+dt/.94):1;
+        const ease=1-Math.pow(1-intro,4);
+        const fly=1-ease;
+        const alpha=motion?1-Math.exp(-dt*6.6):1;
+        dx+=((motion?mx:0)-dx)*alpha; dy+=((motion?my:0)-dy)*alpha;
+        zoom+=((motion?focus:0)-zoom)*alpha;
+        pulse=motion?Math.max(0,pulse-dt*1.75):0;
+        const bump=Math.sin(pulse*pi);
+        switchTime=motion?Math.max(0,switchTime-dt):0;
+        tubeUniforms.change.value=1-switchTime/.285;
+        tint.lerp(target,motion?1-Math.exp(-dt*13):1);
+        camera.position.set(dx*1.24,-dy*.65,19.5-zoom*.91);
+        camera.lookAt(0,0,0);
+        set.position.set(.05+fly*.69,-.38+Math.sin(t*1.45)*.065+.27*fly,-fly*4);
+        set.rotation.set(-.118+dy*.11+Math.cos(t*.85)*.014,-.484+dx*.125+fly*.77+bump*.143,.105+Math.sin(t*.9)*.029-fly*.25-bump*.068,'YXZ');
+        set.scale.setScalar(1+bump*.055);
+        floating.forEach(({obj,x,y,z,rx,ry,rz},i)=>{
+          const a=i*2.54, jitter=Math.sin(t*1.1+a);
+          obj.position.set(x*(1+.18*fly)+.068*Math.sin(t*.86+a),y+.104*jitter,z-fly*2);
+          obj.rotation.set(rx+jitter*.13,ry+.18*Math.cos(t+a),rz+.13*Math.sin(.8*t+a)+fly*.86);
+          obj.scale.setScalar(Math.max(.001,ease));
+        });
+        renderer.render(universe,camera);
+        if(local){
+          frameMatrix.set(w/2,0,0,w/2, 0,-h/2,0,h/2, 0,0,1,0, 0,0,0,1)
+            .multiply(camera.projectionMatrix).multiply(camera.matrixWorldInverse).multiply(tube.matrixWorld).multiply(screenMatrix);
+          picture.style.opacity=String(Math.min(1,intro*4));
+          picture.style.transform='matrix3d('+frameMatrix.elements.join(',')+')';
+        }
+        if (!canvas.isConnected) {
+          if(local) display.append(picture);
+          display.append(canvas);
+          preview.hidden=true;
+          preview.style.display='none';
+          document.documentElement.classList.add('live');
+        }
+        if (!motion) return;
+        // Tras una muestra sostenida de fotogramas lentos, reducir la carga.
+        if(intro===1 && !economic){
+          sum+=dt; count++;
+          if(count>=60){
+            if(sum/count>.0195){
+              ceiling=Math.max(minRatio,ratio*.76);
+              economic=ceiling<=minRatio;
+              resize();
+            }
+            sum=0; count=0;
+          }
+        }
+        // En equipos lentos, el compositor se ocupa de la flotación en reposo.
+        if(economic && intro===1){
+          display.classList.add('drift');
+          if(!pulse && !switchTime && Math.abs(dx-mx)+Math.abs(dy-my)+Math.abs(focus-zoom)<.002){
+            last=0;
+            return;
+          }
+        }
+        wake();
+      }
+      function fallback(){
+        lost=true;
+        canvas.remove(); picture.remove();
+        document.documentElement.classList.remove('live');
+        preview.src='tv-'+pad(active)+'.webp';
+        preview.hidden=false; preview.style.display='';
+        scene=null;
+      }
+      canvas.addEventListener('webglcontextlost',fallback);
+      hero.addEventListener('pointermove',e=>{
+        const b=hero.getBoundingClientRect();
+        mx=(e.clientX-b.left)/b.width*2-1; my=(e.clientY-b.top)/b.height*2-1;
+        if(!reduce.matches) wake();
+      },{passive:true});
+      hero.addEventListener('pointerleave',()=>{mx=0;my=0;focus=0;wake()});
+      hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){mx=0;my=0;focus=0;wake()}});
+      $('.tune').onpointerenter=e=>{ if(e.pointerType==='mouse'){focus=1;wake()} };
+      $('.tune').onpointerleave=()=>{focus=0;wake()};
+      document.addEventListener('visibilitychange',()=>{last=0;wake()});
+      reduce.addEventListener?.('change',wake);
+      if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
+        visible=entry.isIntersecting;
+        display.style.animationPlayState=visible?'running':'paused';
+        last=0;
+        wake();
+      }).observe(hero);
+      resize();
+      putPhoto(active);
+      return {resize,switchTo,zoom:()=>{ pulse=1;wake() }};
+    }
+  })();
+  </script>
+</body>
+</html>
